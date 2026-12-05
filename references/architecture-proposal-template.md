@@ -11,16 +11,39 @@ Use this template in **Stage 1** whenever starting a new web tool or refactoring
 ```markdown
 ## Stage 1: Interaction Architecture Proposal (No Skin / No Code Yet)
 
+> Open with 2–3 plain-language sentences: what I understand this project to be, how I plan to lay it out, and the biggest trade-off. The tables below are for readers who want the detail.
+
+### 0. Interaction Essence (Checkpoint ①: confirm my understanding)
+- **One-sentence essence**: <e.g., long, highly repetitive practice where progress comes from revisiting mistakes>
+- **How often / how long per session**: <e.g., daily, 30–90 minutes>
+- **What counts as success**: <e.g., fewer repeated mistakes, passing the exam>
+- **Worst mistake**: <e.g., a question clipped out of view; option labels that don't match the explanations>
+- **Please confirm**: <"Did I understand this right? Correct any line in a few words.">
+
 ### 1. Target User & Real Viewport Baseline
 - **Primary user**: <e.g., operations analyst / HR coordinator / non-technical domain learner>
 - **Tightest real desktop window**: <e.g., 1280×680 or 1224×572> (plus mobile fallback `390×844` if applicable)
 - **Developer-chrome exclusions**: <controls deliberately omitted, e.g., no Light/Dark switcher, no raw debug panels>
 
 ### 2. Protagonist Definition (Who Owns the Stage?)
+Sort first by frequency × importance: frequent and important → protagonist; important but rare → secondary page/overlay; frequent but unimportant → shortcut/small entry; neither → delete or move to Settings.
+
 | Screen / View | Primary Protagonist (>= 75% attention) | Supporting Cast (Secondary / On-Demand) |
 |---|---|---|
 | `<View A>` | `<single core task>` | `<navigation, filters, metadata>` |
 | `<View B>` | `<single core work canvas>` | `<inspector, history, quick-jump>` |
+
+### 2b. Trade-off Table & Three Budgets (Checkpoint ②: confirm what we give up)
+| Rank | To get (X) | We give up (Y) | Because (Z) | Budget spent |
+|---|---|---|---|---|
+| 1 | `<top priority>` | `<what we drop>` | `<reason>` | space / attention / effort |
+| 2 | ... | ... | ... | ... |
+| 3 | ... | ... | ... | ... |
+
+- **Won't-do list**: <features or decoration deliberately left out>
+- **Considered and rejected**: <alternative + why it lost>
+- **Attention budget**: <focal points, solid CTAs, accent-color uses, type sizes per screen>
+- **Effort budget**: <actions per high-frequency task; does the mouse need to move?>
 
 ### 3. Flow-by-Flow Space Reallocation
 - **Flow 1 — <e.g., Orient & Select>**:
@@ -39,9 +62,14 @@ Use this template in **Stage 1** whenever starting a new web tool or refactoring
 ### 5. Unstyled Structural Skeleton (Wireframe Only — No Colors/Skins)
 <1-2 clean ASCII layout diagrams showing regions, height budget at tightest desktop viewport, and primary CTA placement>
 
-### 6. Extensibility & Open Decisions
+### 6. Recommendation, Extensibility & Questions for You
+- **I recommend**: <one committed structure + one-line reason (never just a menu of options)>
 - **Future module slot**: <where new channels/modules attach without moving outer chrome>
-- **Decisions for user sign-off**: <1-2 concise architectural choices, if any, before we move to Stage 2 visual skin & implementation>
+- **Please answer (a few words is enough)**:
+  1. Did I understand the project right?
+  2. Do you agree with what we give up?
+  3. <at most one genuinely open structural choice, with my recommendation>
+- **Next**: after you confirm, I build a mock of only the most important screen (Checkpoint ③) and show you a screenshot before building the rest.
 ```
 
 ---
@@ -64,8 +92,19 @@ Never paste one fixed sidebar template blindly. Derive the flows from the projec
 
 ---
 
+### Example D (counter-example: dual-state does not fit): Monitoring Wall / On-Call Board
+- **Essence**: "spot what's wrong from across the room at a glance" — there is no "focus on one thing" mode.
+- **Trade-off**: to see everything at once, give up detail views and action entries (details live in the workbench); no sidebar, no primary CTA — the whole attention budget goes to anomaly highlighting.
+
+### Example E (counter-example: the protagonist should scroll): Chat / Collaboration Tool
+- **Essence**: conversation flows over time, newest at the bottom.
+- **Scroll owner**: the message stream is the protagonist and scrolling it is correct; what must stay pinned is the composer at the bottom and the conversation title at the top.
+
+---
+
 ## Stage 1 Exit Gate
 
 Do **not** enter Stage 2 (Visual Skin, Anti-AI-Slop Polish, and Code Implementation) until:
-1. The protagonist and scroll owner of every view are explicitly named.
-2. The user confirms the structural wireframe (or has explicitly instructed you to proceed directly without waiting for review, in which case this Stage 1 block still appears visibly *above* your code).
+1. The interaction essence, plus the protagonist and scroll owner of every view, are explicitly named.
+2. The trade-off table has at least 3 "to get X, give up Y" rows, a won't-do list, and one rejected alternative.
+3. The user confirms your understanding and the structural wireframe (or has explicitly instructed you to proceed directly without waiting for review, in which case this Stage 1 block still appears visibly *above* your code).

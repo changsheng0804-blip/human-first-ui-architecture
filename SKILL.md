@@ -1,9 +1,9 @@
 ---
 name: human-first-ui-architecture
-description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 analyzes this specific project's protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content; Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先针对当前项目做主角判定、心流空间分配、滚动归属与骨架方案；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 names this project's interaction essence, treats screen space, attention and user effort as finite budgets, writes explicit trade-offs, then derives the protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content, showing the user its understanding, trade-offs, and an early mock at visible checkpoints (human in the loop); Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先理解当前项目的交互本质，把空间、注意力、操作当作有限预算做取舍，再做主角判定、心流空间分配、滚动归属与骨架方案，并在可见的检查点把理解、取舍和小样亮给用户（人在环中）；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "changsheng"
 ---
 
@@ -19,6 +19,43 @@ Follow this **Two-Stage Workflow (Stage 1: Architecture First → Stage 2: Visua
 
 ---
 
+## First Principle: Space, Attention, and Effort Are Finite Design Resources
+
+Screen area is finite; human attention is scarcer still. Treat them as budgets you keep accounts for, not a canvas you can keep piling onto: **every element you add must say which budget it spends and whose share it takes.**
+
+| Budget | What it spends | Default allowance (tune per project) |
+|---|---|---|
+| Space | Viewport pixels | Protagonist `>= 75%`; navigation, bars, and auxiliary panes share the rest |
+| Attention | The user's first glance and sustained focus | Per screen: 1 visual focal point, 1 solid primary CTA; the accent color used in one place (semantic right/wrong colors excepted); at most 1 moving element at a time; at most 3 type sizes |
+| Effort | The user's energy | Clicks, pointer travel, and things to remember for high-frequency actions. E.g., answering a question takes `<= 2` actions with a stationary mouse |
+
+The anti-AI-slop rules in Phase 3 (one primary CTA, three type sizes, no pills, no emojis…) are corollaries of the attention budget. When a situation is not covered by any rule, go back to the three budgets: is this element worth what it spends?
+
+## Second Principle: Human in the Loop — Make the AI's Thinking Visible and Let the User Shape It
+
+UI is the most direct channel between humans and machines, so designing it should itself be a human–AI collaboration. Users usually understand their own project one layer deeper than the AI does; if the AI's analysis stays buried in code, the user can neither see it nor correct it, and the work drifts back into "code as you go." The analysis and the early mock are therefore **necessary ways to pull the user into the loop, not optional courtesy**.
+
+**Anti-pattern: wish-granting design.** The AI works heads-down and reveals the result all at once, like a wish waiting to be granted — the user never sees how it understood the project or why it laid things out that way, and can only say "like" or "don't like" to the finished product.
+
+**Visibility is mandatory; approval is adjustable.** Every step from understanding to design rationale to mock must be put in front of the user with an invitation to respond — but not every step must stop and wait for sign-off. Default: checkpoint ② pauses for a response; ① and ③ are shown and work continues, changing whenever the user chimes in. Users who want more say get more pauses, users who want fewer interruptions get fewer, but **showing and inviting is never skipped**.
+
+This skill talks with the user at three checkpoints, each one **visible and explicit**:
+
+| Checkpoint | What the AI shows | What the user is asked |
+|---|---|---|
+| ① Understanding (start of Stage 1) | One-sentence interaction essence + answers to the four questions + the chosen protagonist | "Did I understand this right?" — correcting understanding is cheapest, so do it first |
+| ② Trade-offs (end of Stage 1) | Recommended structure, trade-off table, won't-do list, rejected alternative, ASCII skeleton | "Do you agree with what we give up?" |
+| ③ Mock (early Stage 2) | One interactive mock of the single most important screen, a screenshot at the tightest viewport, and a note on how it honors each trade-off | "Does it feel right in use?" — adjust on feedback, then build the remaining screens |
+
+How to talk:
+- **Use the user's words, not jargon**: say "while answering, the sidebar tucks away and the question gets the whole screen," not "focus-mode rail auto-hide."
+- **Make every question answerable in a few words**: offer the recommended answer so the user can reply "yes" or change one thing.
+- **Write corrections back into the proposal**: if the understanding changes, re-derive the trade-offs and skeleton — don't just patch code.
+- **Show the process in stages, never one big reveal**: understanding, trade-offs, skeleton, and mock appear in turn, each with one line of "why I did it this way."
+- **Don't skip it when unattended**: print all three artifacts and end the delivery with "trade-offs for you to confirm afterwards," so the user can still veto.
+
+---
+
 ## Scope & Defaults
 
 - **Use for**: interactive tools people *work in* repeatedly — workbenches, dashboards, editors, admin/SaaS screens, form wizards, study and exam apps.
@@ -27,16 +64,27 @@ Follow this **Two-Stage Workflow (Stage 1: Architecture First → Stage 2: Visua
 
 ---
 
-## Stage 1 (Phase 0): Stop & Design Project Architecture First (Hard Gate)
+## Stage 1 (Phase 0): Understand the Project, Make Trade-offs, Then Fix the Architecture (Hard Gate)
 
-**Never write production UI code, full CSS, or visual skins in the first pass.** When starting a new UI or refactoring an existing one, stop and deliver a **visible, project-specific Architecture Proposal** to the user using `./references/architecture-proposal-template.md` **before** implementing components or colors:
+**Never write production UI code, full CSS, or visual skins in the first pass.** When starting a new UI or refactoring an existing one, stop and deliver a **visible, project-specific Architecture Proposal** using `./references/architecture-proposal-template.md`. Understanding the project is only the starting point; **the proposal earns its value through trade-offs**:
 
-1. **Target User & Tightest Viewport**: Who uses this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop window (e.g., `1224×572` or `1280×680`, not `1920×1080`)? Explicitly name which programmer-centric controls must be left out.
-2. **Protagonist Definition (Who Owns the Stage?)**: On each core screen, name the **single primary protagonist** that deserves `>= 75%` of visual attention and spatial budget, and demote everything else to supporting cast.
-3. **Project-Specific Flow Analysis (Flow-by-Flow Space Reallocation)**: Derive the actual user cognitive flows of *this* project (do not blindly copy a sidebar template). Specify across each flow which chrome stays, merges, or auto-hides so the protagonist never fights navigation for space.
-4. **Scrollbar & Progressive Disclosure Ownership**: Name the exact container that owns vertical scrolling in each flow (**secondary panels/lists own scrollbars; the primary prompt/canvas never gets starved or clipped**) and what auxiliary drawers/inspectors stay hidden until triggered.
-5. **Unstyled Structural Skeleton & Spatial Budget**: Present 1–2 crisp ASCII layout wireframes (no colors, fonts, or decorative skins yet) plus pixel budget math at the tightest viewport and extensibility slots—then **ask the user to confirm (or pick between 1–2 structural directions) before Stage 2**.
-6. **Direct-Build Exception**: Only if the user explicitly says *"skip planning/confirmation and code directly"* (or asks for a quick single-turn sample) may you code in the same turn—and even then, you **must still print this Architecture Proposal visibly above your code** so every layout decision obeys it.
+1. **Interaction Essence (One Sentence)**: State what this tool fundamentally is in one sentence, then answer four questions: How often is it used? How long is one session? What counts as success? What mistake hurts most? Every structural decision must follow from these answers; anything that does not is template-copying. *Example*: an exam bank = "long, highly repetitive practice sessions where progress comes from revisiting mistakes" — so keyboard flow, long-session reading comfort, and mistakes-first review are derived, not decorative.
+2. **Target User & Tightest Viewport**: Who uses this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop window (e.g., `1224×572` or `1280×680`, not `1920×1080`)? Explicitly name which programmer-centric controls must be left out.
+3. **Protagonist by Frequency × Importance (Not by Gut Feel)**: Sort features into four groups — frequent and important → **protagonist**, owning `>= 75%` of the viewport and the first glance; important but rare → secondary page or on-demand overlay; frequent but unimportant → shortcut or small top-bar entry; neither → delete or move into Settings. Each core screen gets exactly **one** protagonist.
+4. **Trade-off Table (What We Give Up, and For What)**: Against the three budgets (see First Principle), write:
+   - the top 3 priorities, ranked;
+   - each as "to get X, we give up Y, because Z" (e.g., to keep answering distraction-free, we give up a persistent sidebar, because nobody switches channels mid-question);
+   - a "won't do" list;
+   - at least one structural alternative you considered and rejected, with the reason.
+   If you cannot name what you give up, you have not made a trade-off yet and the proposal fails.
+5. **Flow-by-Flow Space Reallocation**: Derive the actual user flows of *this* project (do not blindly copy a sidebar template). Specify across each flow which chrome stays, merges, or auto-hides so the protagonist never fights navigation for space.
+6. **Scrollbar & Progressive Disclosure Ownership**: Name the exact container that owns vertical scrolling in each flow (**secondary panels/lists own scrollbars; the primary prompt/canvas never gets starved or clipped**) and what auxiliary drawers/inspectors stay hidden until triggered.
+7. **Unstyled Structural Skeleton & Spatial Budget**: Present 1–2 crisp ASCII wireframes (no colors, fonts, or decorative skins yet) plus pixel budget math at the tightest viewport and extensibility slots.
+8. **AI Recommends, Human Can Veto**: The proposal must commit to **one recommended structure** with its trade-off reasoning — never just a menu of options for the user to pick from.
+   - User present: run checkpoints ① and ② from the Second Principle — after items 1–3, show them and ask "did I understand this right?" (you may keep working while waiting); after items 4–7 ask "do you agree with what we give up?" — and enter Stage 2 once they respond or correct.
+   - User explicitly said "just build it / don't ask / skip confirmation", or you are running unattended: self-review first (check items 1–4 for consistency and that the trade-offs actually show up in the skeleton), **print the Architecture Proposal visibly above your code** as the basis for implementation, then continue; end the delivery with "trade-offs for you to confirm afterwards."
+
+> **Stage 2 opens with checkpoint ③**: build a mock of only the single most important screen, show a screenshot and how it honors the trade-off table, invite the user to try it and chime in, then build the rest.
 
 > Once Stage 1 is confirmed (or explicitly bypassed), enter **Stage 2 (Phases 1–6)**: lock layout mechanics, apply human-first visual skin, build with clean extensibility, and run browser verification.
 
@@ -45,6 +93,8 @@ Follow this **Two-Stage Workflow (Stage 1: Architecture First → Stage 2: Visua
 ## Stage 2 · Phase 1: Derive Layout States From User Flows (Dual-State Reference Blueprint)
 
 Do not force every screen into one rigid "sidebar + header + box" frame. Map the flows identified in Stage 1 into clean structural states—for most interactive tools, this splits into **Browse / Decision Mode** vs. **Focus / Execution Mode** (adapt the count and proportions to fit your project's Stage 1 analysis):
+
+> **Dual-state is the most common answer, not the default one.** A monitoring wall must be read at a glance and has no "focus on one thing" mode; in a chat tool the protagonist is the conversation stream, and the message list is meant to scroll. If Stage 1 does not lead to two states, do not force them.
 
 ### 1.1 Browse / Decision Mode (Home, Catalogs, Dashboards, Lists, Settings)
 - **User intent**: Orient, compare options, filter, inspect details, pick the next task, manage records.
@@ -92,6 +142,9 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
 - **Domain Conventions Beat Visual Tidiness**: Keep the labels, numbering, units, and layouts users already know from the real world (exam options `A–D`, statute and clause numbers, report and invoice formats, local date/number formats). If content refers to those labels ("both A and C", "options A, B, C are all wrong", "see clause 6.2.2"), renaming them for a cleaner look breaks meaning. *Real case*: the origin project switched option badges from `A–D` to `1–4`; 6 questions whose options read "A, B, C are all wrong" and 22 explanations citing letters stopped matching. Shortcut keys may still be numbers — only the visible labels must stay conventional.
 
 ### 3.2 Seven Anti-AI-Slop Visual Rules
+
+All seven are corollaries of the attention budget: every extra color block, pill, emoji, or type size spends the user's first glance.
+
 1. **Single Domain-Authentic Light Palette by Default**: Derive one calm, glare-free palette from the subject matter (page canvas, slightly brighter primary surface, subtle secondary tint, 1px hairline border, deep readable ink, one deliberate accent + minimal semantic status colors). Avoid unrequested warm-beige defaults or neon-on-slate clichés.
 2. **At Most 1 Solid Primary CTA Per Screen**: Only the screen's single decisive action receives a solid accent fill. Everything else steps down to outline, ghost, or plain text links. Group related filter/mode switches into **connected Segmented Controls**—never rows of scattered bordered buttons.
 3. **Zero Decorative Capsules, Badges & Card-in-Card Nesting**:
@@ -112,6 +165,7 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
    Adding a future module or route means appending one registry entry and view renderer—zero shell layout rewrites.
 2. **Adaptive Grids with Safe Fallbacks**: Render collections inside `grid-template-columns: repeat(auto-fill, minmax(250px, 1fr))` wrapped in a bounded `flex: 1; min-height: 0; overflow-y: auto` region (so 6, 9, or 15 modules scale cleanly without squeezing headers above). Always provide a generic fallback SVG icon when an item lacks a custom icon.
 3. **Single-Layer Clean Architecture (No Override Patch Stacking)**: Never stack `v2_override.css` / `v3_patch.js` on top of legacy markup across iterations. Consolidate tokens, layout rules, and state renderers cleanly in one coherent source layer to prevent selector collisions and sticky-layout drift.
+4. **Return to Stage 1 When Iterating — Don't Patch**: "Code as you go" happens most when adding features. Before building one, answer three questions: Which flow does it belong to? Does it compete with the protagonist? Which entry in the trade-off table does it trade against? If you cannot answer, update the Architecture Proposal (trade-off table, skeleton) first, then write code.
 
 ---
 
@@ -150,6 +204,13 @@ Never treat UI work as finished from code inspection alone. Before concluding:
    - **Edge states**: empty (zero records, first launch), loading (slow data), error (failed load, invalid import), and overflow (longest real title or prompt, maximum item count). Each state needs its own designed layout and one clear next action, not a blank box or a raw error string.
    - **Real data volume**: run the audit against the production dataset or a copy of it, never only against 3 placeholder rows.
    - **Domain conventions**: scan visible labels against content that references them (Phase 3.1).
+
+5. **Reconcile Against Stage 1**:
+   - Does the protagonist actually get its agreed share of space at the tightest viewport?
+   - Is the attention budget overspent (count solid primary CTAs, accent-color uses, simultaneously moving elements, type sizes)?
+   - Has anything from the trade-off table's "give up" side quietly come back?
+   - Are high-frequency actions within the effort budget?
+   If over budget, either return to Stage 1 and revise the trade-off table with a stated reason, or remove it.
 
 ---
 
