@@ -3,7 +3,7 @@ name: human-first-ui-architecture
 description: Design and refactor web application UIs with human-first interaction architecture, spatial sovereignty for the primary task, and strict anti-AI-slop visual restraint. Use whenever building, redesigning, or auditing any web app, dashboard, workbench, editor, SaaS tool, form workflow, or study/assessment tool—especially when unifying how different AI coding agents plan overall UI architecture before writing CSS or components (适用于任何前端网页应用、工作台、仪表盘、编辑器或学习系统的整体 UI 交互架构设计与去 AI 味重构).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "changsheng"
 ---
 
@@ -23,7 +23,7 @@ Follow these **7 phases (Phase 0 – Phase 6)** in order whenever designing or r
 
 Before writing HTML, JSX, or CSS, output a **6-line Architecture Contract** in your reasoning or design note. Do not start coding until every line is answered concretely:
 
-1. **Target User & Real Device**: Who is using this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop viewport (budget for **1224×572** or **1280×680** compact laptop windows, not `1920×1080`)?
+1. **Target User & Real Device**: Who is using this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop viewport (budget for **1224×572** or **1280×680** compact laptop windows, not `1920×1080`)? (`1224×572` is an example value, not a universal spec — always replace it with your user's real tightest viewport.)
 2. **Screen Mode Classification**: Which screens belong to **Browse / Decision Mode** vs. **Focus / Execution Mode**? (Never force both into the same chrome shell.)
 3. **Primary Canvas Spatial Budget**: On the primary task screen at `572px` height, how many pixels remain for core content after subtracting top bars and bottom action bars? Target `>= 75%` of viewport height.
 4. **Scrollbar Ownership**: Which exact container owns vertical scrolling in each mode? Rule: **secondary panels/lists own scrollbars; the primary task canvas must remain unclipped and uncrowded.**
@@ -77,7 +77,7 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
   - Keyboard: Logical shortcuts (`/` search, `Enter`/`Space` advance, number/arrow keys where natural, `Esc` to close dialogs) without trapping focus unexpectedly.
   - Mouse: Transform the primary CTA in place across workflow states (e.g., `Submit` → `Next →` at the exact same bottom-right coordinates) so repetitive work requires zero pointer travel.
 
-### 3.2 Six Anti-AI-Slop Visual Rules
+### 3.2 Seven Anti-AI-Slop Visual Rules
 1. **Single Domain-Authentic Light Palette by Default**: Derive one calm, glare-free palette from the subject matter (page canvas, slightly brighter primary surface, subtle secondary tint, 1px hairline border, deep readable ink, one deliberate accent + minimal semantic status colors). Avoid unrequested warm-beige defaults or neon-on-slate clichés.
 2. **At Most 1 Solid Primary CTA Per Screen**: Only the screen's single decisive action receives a solid accent fill. Everything else steps down to outline, ghost, or plain text links. Group related filter/mode switches into **connected Segmented Controls**—never rows of scattered bordered buttons.
 3. **Zero Decorative Capsules, Badges & Card-in-Card Nesting**:
@@ -85,7 +85,8 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
    - Replace nested boxed cards with **1px hairline grids**, subtle background tint shifts, and generous whitespace.
 4. **Uniform Monochrome Linear SVG Icons**: Use one consistent `1.5px–1.75px` stroke weight across navigation and module grids. Ban colorful system emojis (`🚀 📊 ✨ 🔥`) from production UI chrome.
 5. **Strict 3-Step Body Scale + `>= 13px` Floor**: Use **one** modern sans-serif family + `font-variant-numeric: tabular-nums` for aligned counts/timers (no extra monospace font unless building code/terminal UI). Lock body sizes to three clear steps (e.g., `18px` stage heading/prompt · `15px` primary options/body · `13px` metadata/captions). **Zero visible text may render below `13px`.**
-6. **Direct, Calm Microcopy**: Cut filler ("Welcome back!", "Get started with...", "Powered by...", excessive em-dashes `—`). Label buttons with exact outcomes (`Start Practice →`, `Export Backup`, `Retry Wrong Items`).
+6. **Two-Tier Contrast Floors (WCAG ratios, measured on rendered pixels)**: Body text and primary controls **≥ 4.5:1**; large text (≥ 18px) and purely secondary metadata **≥ 3:1**; disabled controls exempt. The muted-grey habit is the most common failure the font-size floor cannot catch — a `13px` helper in `#7d93a6` on a mist-blue canvas measures only `2.85:1` and reads as a smudge (see `./references/worked-example-wizard.md` for a measured before/after). On gradient or image backgrounds, never compute contrast from an ancestor's `background-color`; sample rendered pixels or verify by eye.
+7. **Direct, Calm Microcopy**: Cut filler ("Welcome back!", "Get started with...", "Powered by...", excessive em-dashes `—`). Label buttons with exact outcomes (`Start Practice →`, `Export Backup`, `Retry Wrong Items`).
 
 ---
 
@@ -113,6 +114,11 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
 
 Never treat UI work as finished from code inspection alone. Before concluding:
 
+### Before running the audit
+- **Tag the primary canvas at build time** with `data-primary-canvas`. The script cannot find it otherwise, and an untagged canvas silently reports `null` for the primary-canvas gates.
+- **Treat `null` as not measured — gate not passed** (fail-closed, never fail-open).
+- **The primary canvas is the whole focus stage** (heading included), not the inner scrollable pane. Distinguish the **primary prompt** (must never scroll or clip) from a **primary content pane** (a log, document, or table that scrolls by design); the `primaryOverflowY <= 0` gate applies to the prompt, not to a pane that is meant to scroll.
+
 1. Run the programmatic layout audit script in `./references/anti-ai-checklist.md` in a real headless or live browser across:
    - **Compact Laptop**: `1224×572` (critical height test)
    - **Standard Desktop**: `1440×900`
@@ -130,3 +136,4 @@ Never treat UI work as finished from code inspection alone. Before concluding:
 ### Companion References
 - Blueprints, pixel budgets & CSS skeletons: `./references/architecture-patterns.md`
 - Audit table, visual squint test & DevTools verification script: `./references/anti-ai-checklist.md`
+- Worked example (multi-step form wizard, Phase 0–6 with measured before/after): `./references/worked-example-wizard.md`

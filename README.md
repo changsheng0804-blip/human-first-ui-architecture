@@ -18,6 +18,8 @@ Different AI models often fall into the exact same frontend failure modes:
 
 This skill gives every AI agent **one unified architectural mental model** before a single line of CSS is written.
 
+> **Provenance**: distilled from a real refactor — a 13,889-question offline exam-prep system rebuilt to v4.1 (Dec 2026) under this architecture and verified in a real browser at `1224×572` with zero console errors.
+
 ---
 
 ## Core Architecture Pillars
@@ -25,7 +27,7 @@ This skill gives every AI agent **one unified architectural mental model** befor
 1. **Pre-Code Architecture Contract (Phase 0)**: Force a concrete 6-line spec (real user & device, mode split, `572px` height budget, scrollbar owner, progressive triggers, extensibility slots) before coding.
 2. **Dual-State Architecture (Phase 1)**: Separate **Browse / Decision Mode** (slim persistent rail + `100dvh` 0px-shift shell) from **Focus / Execution Mode** (auto-hide rail + merged `44px` header with `2px` edge progress + anchored `52px` footer + solo-to-progressive-split canvas).
 3. **Viewport Budget & Scrollbar Sovereignty (Phase 2)**: Compute layout budgets for `1224×572` first, pass `min-height: 0` consistently, keep primary task prompts unclipped with zero internal scrollbars, and dynamically paginate dense lists so bottom rows are never sliced.
-4. **Human-First Restraint ("Anti-AI-Slop", Phase 3)**: Single domain-authentic palette by default, max 1 solid primary CTA per screen, connected segmented controls, zero decorative pills/emojis, 1px hairline grids, uniform linear SVG icons, `>= 13px` type floor + `tabular-nums`, and direct microcopy.
+4. **Human-First Restraint ("Anti-AI-Slop", Phase 3)**: Single domain-authentic palette by default, max 1 solid primary CTA per screen, connected segmented controls, zero decorative pills/emojis, 1px hairline grids, uniform linear SVG icons, `>= 13px` type floor + `tabular-nums`, two-tier contrast floors (body `>= 4.5:1`, large text & purely secondary metadata `>= 3:1`), and direct microcopy.
 5. **Day-1 Extensibility & Verification Gate (Phase 4–6)**: Config-driven `main`/`foot` navigation registries, adaptive `auto-fill` grids with icon fallbacks, single-layer clean code, native `<dialog closedby="any">` & scoped `startViewTransition()`, and mandatory browser verification at `1224×572`, `1440×900`, and `390×844`.
 
 ---
@@ -43,7 +45,9 @@ human-first-ui-architecture/
     ├── architecture-patterns.md              # Dual-state CSS skeletons & patterns (EN)
     ├── architecture-patterns.zh-CN.md        # Dual-state CSS skeletons & patterns (ZH-CN)
     ├── anti-ai-checklist.md                  # AI smell audit & DevTools script (EN)
-    └── anti-ai-checklist.zh-CN.md            # AI smell audit & DevTools script (ZH-CN)
+    ├── anti-ai-checklist.zh-CN.md            # AI smell audit & DevTools script (ZH-CN)
+    ├── worked-example-wizard.md              # Worked example: multi-step form wizard, Phase 0–6 (EN)
+    └── worked-example-wizard.zh-CN.md        # Worked example: multi-step form wizard, Phase 0–6 (ZH-CN)
 ```
 
 ---
