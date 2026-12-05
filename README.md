@@ -20,6 +20,8 @@ This skill gives every AI agent **one unified architectural mental model** befor
 
 > **Provenance**: distilled from a real refactor — a 13,889-question offline exam-prep system rebuilt to v4.1 (Dec 2026) under this architecture and verified in a real browser at `1224×572` with zero console errors.
 
+> **Scope (v1.2.0)**: for interactive tools people work in (workbenches, dashboards, editors, wizards, study/exam apps), not for landing pages, articles, or docs. All pixel values are defaults from the origin project; replace them with your own measured values.
+
 ---
 
 ## Core Architecture Pillars

@@ -1,9 +1,9 @@
 ---
 name: human-first-ui-architecture
-description: Design and refactor web application UIs with human-first interaction architecture, spatial sovereignty for the primary task, and strict anti-AI-slop visual restraint. Use whenever building, redesigning, or auditing any web app, dashboard, workbench, editor, SaaS tool, form workflow, or study/assessment tool—especially when unifying how different AI coding agents plan overall UI architecture before writing CSS or components (适用于任何前端网页应用、工作台、仪表盘、编辑器或学习系统的整体 UI 交互架构设计与去 AI 味重构).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS. Covers one-screen layouts, scrollbar ownership, anti-AI-slop restraint, and measured browser acceptance. Not for landing pages, articles, docs, or other content meant to be scrolled (适用于交互式工具类网页的 UI 架构设计与验收；不适用于官网、文章、文档等内容页).
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "changsheng"
 ---
 
@@ -16,6 +16,14 @@ metadata:
 AI-generated interfaces rarely fail because of missing CSS tricks; they fail because the model draws a generic chrome shell first (thick header + wide sidebar + KPI card strip + placeholder side panel) and forces the real user task into whatever cramped box remains—often starving it with an internal scrollbar and visual clutter.
 
 Follow these **7 phases (Phase 0 – Phase 6)** in order whenever designing or refactoring any interactive web interface, regardless of framework (vanilla HTML/CSS, React, Vue, Svelte, Next.js, Tailwind) or domain.
+
+---
+
+## Scope & Defaults
+
+- **Use for**: interactive tools people *work in* repeatedly — workbenches, dashboards, editors, admin/SaaS screens, form wizards, study and exam apps.
+- **Do not use for**: landing pages, marketing sites, articles, blogs, documentation, long legal/consent text, or any page whose content is meant to be read top-to-bottom. Normal page scrolling is correct there.
+- **Every number in this skill is a default, not a law.** `1224×572`, `204px` rail, `44/52px` bars, `18/15/13px` type, `1.35fr/0.9fr` split, `760px` stage all come from the origin project. Keep the rules; replace the numbers with values measured from your own users and content.
 
 ---
 
@@ -66,16 +74,20 @@ See `./references/architecture-patterns.md` for concrete layout diagrams, pixel 
    - The first line of the primary task must never clip behind a header or require scrolling inside a tiny box.
    - Paginated lists must calculate page size dynamically from the rendered container height (`Math.floor(availableHeight / rowHeight)`) so the final visible row is complete, never sliced in half.
 
+5. **Overflow Safety Valve (Never Clip to Stay "One Screen")**: The one-screen lock is a goal for the default zoom and type size, not a reason to hide content. When the user enlarges text (an in-app *Large* setting, browser zoom `>= 125%`, OS text scaling) or the window is shorter than your budget, content that no longer fits must become **scrollable**, preferably inside its owning container and otherwise on the page. Gate the lock behind a height condition (e.g., `@media (min-height: 560px)`) or detect overflow and release it; never let `overflow: hidden` silently cut off a question, a field, or a button. This is also the WCAG 1.4.10 Reflow requirement.
+
 ---
 
 ## Phase 3: Human-First Ergonomics & Anti-AI Visual Restraint ("去 AI 味")
 
 ### 3.1 Audience & Control Discipline
-- **Respect the actual user**: Never ship developer-centric toys (`System / Light / Dark` switchers, multi-theme dropdowns, JSON dumps, telemetry badges, dev notes) in tools built for non-technical or domain users unless explicitly requested. Keep genuine comfort controls (e.g., text size) tucked cleanly in Settings.
+- **Respect the actual user**: Never ship developer-centric toys (`System / Light / Dark` switchers, multi-theme dropdowns, JSON dumps, telemetry badges, dev notes) in tools built for non-technical or domain users unless explicitly requested. Keep genuine comfort controls (e.g., text size) tucked cleanly in Settings. Dark appearance is not a developer toy: you may skip the toggle, but honor `prefers-color-scheme: dark` automatically when users plausibly work at night, and run the contrast floors on both palettes if you ship it.
 - **Zero Duplicate Controls or Metrics**: Never place two `Back / Exit` buttons, two `Settings` links, or repeat the same KPI numbers in both a summary banner and adjacent cards on the same screen.
 - **Dual Ergonomics (Keyboard + Stationary Mouse)**:
   - Keyboard: Logical shortcuts (`/` search, `Enter`/`Space` advance, number/arrow keys where natural, `Esc` to close dialogs) without trapping focus unexpectedly.
   - Mouse: Transform the primary CTA in place across workflow states (e.g., `Submit` → `Next →` at the exact same bottom-right coordinates) so repetitive work requires zero pointer travel.
+
+- **Domain Conventions Beat Visual Tidiness**: Keep the labels, numbering, units, and layouts users already know from the real world (exam options `A–D`, statute and clause numbers, report and invoice formats, local date/number formats). If content refers to those labels ("both A and C", "options A, B, C are all wrong", "see clause 6.2.2"), renaming them for a cleaner look breaks meaning. *Real case*: the origin project switched option badges from `A–D` to `1–4`; 6 questions whose options read "A, B, C are all wrong" and 22 explanations citing letters stopped matching. Shortcut keys may still be numbers — only the visible labels must stay conventional.
 
 ### 3.2 Seven Anti-AI-Slop Visual Rules
 1. **Single Domain-Authentic Light Palette by Default**: Derive one calm, glare-free palette from the subject matter (page canvas, slightly brighter primary surface, subtle secondary tint, 1px hairline border, deep readable ink, one deliberate accent + minimal semantic status colors). Avoid unrequested warm-beige defaults or neon-on-slate clichés.
@@ -130,6 +142,12 @@ Never treat UI work as finished from code inspection alone. Before concluding:
    - `minFontPx >= 13` across all visible text
    - Zero horizontal overflow (`scrollWidth <= clientWidth`) at `390×844`
 3. Inspect rendered screenshots using the **3-Second Human Squint Test** in `./references/anti-ai-checklist.md` and resolve every remaining AI-slop smell before shipping.
+
+4. Also verify what the five gates cannot see:
+   - **Zoom & large type**: repeat the `1224×572` pass with the in-app *Large* text setting and with browser zoom at `150%`. Expect scrolling to appear (see Phase 2 Safety Valve); fail only if anything is clipped or unreachable.
+   - **Edge states**: empty (zero records, first launch), loading (slow data), error (failed load, invalid import), and overflow (longest real title or prompt, maximum item count). Each state needs its own designed layout and one clear next action, not a blank box or a raw error string.
+   - **Real data volume**: run the audit against the production dataset or a copy of it, never only against 3 placeholder rows.
+   - **Domain conventions**: scan visible labels against content that references them (Phase 3.1).
 
 ---
 

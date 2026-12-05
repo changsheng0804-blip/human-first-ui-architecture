@@ -1,9 +1,9 @@
 ---
 name: human-first-ui-architecture
-description: Design and refactor web application UIs with human-first interaction architecture, spatial sovereignty for the primary task, and strict anti-AI-slop visual restraint. Use whenever building, redesigning, or auditing any web app, dashboard, workbench, editor, SaaS tool, form workflow, or study/assessment tool—especially when unifying how different AI coding agents plan overall UI architecture before writing CSS or components (适用于任何前端网页应用、工作台、仪表盘、编辑器或学习系统的整体 UI 交互架构设计与去 AI 味重构).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS. Covers one-screen layouts, scrollbar ownership, anti-AI-slop restraint, and measured browser acceptance. Not for landing pages, articles, docs, or other content meant to be scrolled (适用于交互式工具类网页的 UI 架构设计与验收；不适用于官网、文章、文档等内容页).
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "changsheng"
 ---
 
@@ -16,6 +16,14 @@ metadata:
 AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”，根源很少是不会写 CSS，而是模型的默认惯性：**先画一套整齐的外壳**（粗顶栏 + 常驻侧栏 + 独立进度条 + 右侧空置占位框），然后把用户真正要完成的核心工作硬塞进剩下的狭小盒子里，反客为主，最后靠内嵌滚动条和花哨徽章掩盖空间压迫。
 
 无论使用何种前端技术栈（原生 HTML/CSS、React、Vue、Svelte、Next.js、Tailwind）或面向什么业务领域，只要涉及新建、重构或评审交互式网页应用，必须按以下 **Phase 0 – Phase 6** 顺序推进。
+
+---
+
+## 适用范围与默认值
+
+- **适用于**：人们反复在里面“干活”的交互式工具，如工作台、仪表盘、编辑器、后台/SaaS 页面、表单向导、学习与考试系统。
+- **不适用于**：官网、营销落地页、文章、博客、文档、长篇条款/同意书，以及本来就该从上往下读的内容页。这些页面正常往下滚才是对的。
+- **本技能里的所有数字都是默认值，不是铁律。** `1224×572`、`204px` 侧栏、`44/52px` 栏高、`18/15/13px` 字号、`1.35fr/0.9fr` 分栏、`760px` 舞台都来自出处项目。保留规则，把数字换成你自己用户和内容实测出来的值。
 
 ---
 
@@ -66,16 +74,20 @@ AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”�
    - 主任务区第一行文字绝对不能被顶栏遮挡，也不能被压缩出内部垂直滚动条。
    - 自动分页列表必须按容器实际像素高度计算每页条数（`Math.floor(availableHeight / rowHeight)`），确保最后一条完整显示，不被切掉一半。
 
+5. **溢出安全阀（不能为了“一屏”把内容裁掉）**：一屏锁定是默认缩放和默认字号下的目标，不是隐藏内容的理由。用户把字调大（应用内“大字号”、浏览器缩放 `>= 125%`、系统文字放大）或窗口比预算还矮时，放不下的内容必须**变成可滚动**：优先在其所属容器内滚，不行就整页滚。把锁定写在高度条件里（如 `@media (min-height: 560px)`），或检测到溢出就解锁；绝不允许 `overflow: hidden` 悄悄切掉题目、字段或按钮。这也是 WCAG 1.4.10 重排（Reflow）的要求。
+
 ---
 
 ## Phase 3：面向真实人类与“去 AI 味”视觉铁律
 
 ### 3.1 受众克制与人机工程
-- **按真实受众做减法**：面向非程序员或垂直领域用户时，严禁强塞“跟随系统 / 浅色 / 深色”主题开关、多套调色板玩具、调试指标或开发说明；把真正有用的舒适性设置（如字号调节）干净地收在设置页中。
+- **按真实受众做减法**：面向非程序员或垂直领域用户时，严禁强塞“跟随系统 / 浅色 / 深色”主题开关、多套调色板玩具、调试指标或开发说明；把真正有用的舒适性设置（如字号调节）干净地收在设置页中。深色外观不是程序员玩具：可以不放切换开关，但用户可能夜里使用时，应自动跟随 `prefers-color-scheme: dark`；一旦提供深色，两套配色都要过对比度底线。
 - **同屏零重复控件与零重复指标**：绝不同屏出现两个“退出/返回”、两个“设置”入口，也不在同一屏把同一组统计数重复展示两遍。
 - **键盘流与鼠标零位移双兼顾**：
   - 键盘流：提供符合直觉的快捷键（`/` 聚焦搜索、`Enter`/`Space` 推进下一步、`Esc` 关闭弹窗），且不乱劫持正常输入。
   - 鼠标流：连续操作时让主按钮在原地切换状态（例如提交后原地变为 `下一题 →` / `继续 →`），避免鼠标长距离来回移动。
+
+- **行业惯例优先于视觉整洁**：保留用户在现实中已经熟悉的标号、编号、单位与版式（试卷选项 `A–D`、法规条款号、报表与发票格式、本地日期与数字写法）。如果内容本身引用了这些标号（“A 和 C”“A、B、C 都不对”“见第 6.2.2 条”），为了好看去改标号就会让内容说不通。*真实案例*：出处项目把选项徽标从 `A–D` 改成了 `1–4`，结果 6 道题的选项写着“A、B、C 都不对”、22 条解析引用字母，全部对不上。快捷键可以继续用数字键，只是屏幕上显示的标号要守惯例。
 
 ### 3.2 去 AI 味七条视觉硬约束
 1. **默认单一领域气质浅色基调**：从业务真实场景提炼一套柔和防眩光配色（画布背景、主面、极轻辅面、1px 细线、高对比正文墨色、1 个主强调色及克制的语义状态色）。避免不加区分地套用暖米色或暗黑霓虹模板。
@@ -130,6 +142,12 @@ AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”�
    - 全页所有可见文字 `minFontPx >= 13`
    - 移动端 `390×844` 零横向溢出（`scrollWidth <= clientWidth`）
 3. 结合实际截图执行 `./references/anti-ai-checklist.zh-CN.md` 的 **“3 秒扫视测试”**，确认无残留“AI 味”噪点后再交付。
+
+4. 再检查 5 项门槛看不到的地方：
+   - **放大与大字号**：在 `1224×572` 下，分别打开应用内“大字号”和浏览器 `150%` 缩放再跑一遍。出现滚动是正常的（见 Phase 2 溢出安全阀）；只要有任何内容被裁掉或点不到，就不通过。
+   - **边界状态**：空（零记录、首次打开）、加载中（数据慢）、出错（加载失败、导入文件不对）、超长（最长的真实标题或题干、最多条目）。每种状态都要有设计过的样子和一个明确的下一步，不能是空白框或原始报错文字。
+   - **真实数据量**：用正式数据或其副本跑审计，不能只拿 3 行示例数据测。
+   - **行业惯例**：对照内容里引用标号的地方，检查屏幕上显示的标号（Phase 3.1）。
 
 ---
 
