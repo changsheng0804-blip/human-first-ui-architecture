@@ -1,9 +1,9 @@
 ---
 name: human-first-ui-architecture
-description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS. Covers one-screen layouts, scrollbar ownership, anti-AI-slop restraint, and measured browser acceptance. Not for landing pages, articles, docs, or other content meant to be scrolled (适用于交互式工具类网页的 UI 架构设计与验收；不适用于官网、文章、文档等内容页).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 analyzes this specific project's protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content; Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先针对当前项目做主角判定、心流空间分配、滚动归属与骨架方案；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "changsheng"
 ---
 
@@ -13,9 +13,9 @@ metadata:
 
 > **先定交互架构，再画像素细节；先看真实人类，再谈程序员习惯；用信息主权与留白代替装饰。**
 
-AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”，根源很少是不会写 CSS，而是模型的默认惯性：**先画一套整齐的外壳**（粗顶栏 + 常驻侧栏 + 独立进度条 + 右侧空置占位框），然后把用户真正要完成的核心工作硬塞进剩下的狭小盒子里，反客为主，最后靠内嵌滚动条和花哨徽章掩盖空间压迫。
+AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”，根源很少是不会写 CSS，而是模型习惯**做到哪里算哪里**：一上来先画一套整齐的外壳（粗顶栏 + 常驻侧栏 + 独立进度条 + 右侧空置占位框），再把用户真正要完成的核心工作硬塞进剩下的狭小盒子里，反客为主，最后靠内嵌滚动条和花哨徽章掩盖空间压迫。
 
-无论使用何种前端技术栈（原生 HTML/CSS、React、Vue、Svelte、Next.js、Tailwind）或面向什么业务领域，只要涉及新建、重构或评审交互式网页应用，必须按以下 **Phase 0 – Phase 6** 顺序推进。
+无论使用何种前端技术栈（原生 HTML/CSS、React、Vue、Svelte、Next.js、Tailwind）或面向什么业务领域，只要涉及新建、重构或评审交互式网页应用，必须严格遵守 **两阶段工作流（Stage 1：先出整体交互架构 → Stage 2：确认后再做视觉皮肤、内容实现与验收）**。
 
 ---
 
@@ -27,22 +27,24 @@ AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”�
 
 ---
 
-## Phase 0：代码前架构门禁（强制前置步骤）
+## Stage 1（Phase 0）：先停下来做项目专属整体交互架构（硬阻断门禁）
 
-在写任何 HTML、JSX 或 CSS 之前，必须先输出一份 **6 行架构契约**。任何一项没有明确结论前，不得开始编码：
+**第一轮禁止直接写正式 UI 代码、完整 CSS 或视觉配色皮肤。** 在开始写任何业务界面代码之前，必须先按 `./references/architecture-proposal-template.zh-CN.md` 向用户交付一份**针对当前项目特点的架构方案**：
 
-1. **真实用户与真实窗口**：日常使用者是谁（普通业务用户、分析人员、编辑、学员还是开发者？）最小常见桌面窗口是多少（优先按 **1224×572** 或 **1280×680** 紧凑笔记本窗口预算，而非 `1920×1080`）？（`1224×572` 只是示例值，不是通用规格——永远用你用户的真实最小窗口替换它。）
-2. **页面工作态划分**：哪些页面属于 **浏览决策态（Browse Mode）**，哪些属于 **沉浸执行态（Focus Mode）**？（严禁把两种心流硬塞进同一个外壳。）
-3. **主工作区空间预算**：在 `572px` 高的桌面窗口中，扣除顶栏与操作栏后，核心任务画布还剩多少像素？目标必须达到视口高度的 **`>= 75%`**。
-4. **滚动条归属权**：每个工作态下，哪一个容器拥有垂直滚动条？铁律：**滚动条只属于次要面板或目录列表，绝不允许压缩并强加给核心主任务区。**
-5. **渐进揭示触发点**：哪些辅助面板（解析/检视器、历史记录、AI 助手、跳转索引）可以在初始阶段隐藏，仅在用户主动触发或动作提交后按需展开，避免占据空占位列？
-6. **可扩展插槽**：未来新增功能频道、业务模块或快捷工具时，从哪里接入才能做到零布局破坏、不挤压核心区？
+1. **真实用户与最小桌面窗口**：日常使用者是谁（普通业务用户、分析人员、编辑、学员还是开发者？）最紧的真实桌面窗口是多少（例如 `1224×572` 或 `1280×680`，不要按 `1920×1080` 脑补）？并明确写出要裁剪掉哪些程序员偏好控件。
+2. **各场景「主角判定」（谁占舞台 C 位？）**：在每一个核心页面里，哪 **1 件核心任务** 是绝对主角（必须拿到视口 `>= 75%` 的空间与第一眼注意力），哪些只是辅助配角？
+3. **按项目特点拆解心流与空间分配（Flow-by-Flow）**：从**当前项目真实的用户心流**出发做推演（不要盲目套用同一张侧栏模板），说明在不同心流下，哪些导航/顶栏/辅助区应当保留、合并或自动退场。
+4. **滚动条归属与渐进揭示**：明确锁定每个心流里哪一块负责垂直滚动（**滚动权留给次要面板或目录列表，绝对不许把核心工作区压出滚动条或首行裁切**），以及哪些辅助面板在动作触发前先隐藏、不占空占位列。
+5. **无皮肤结构线框图与像素预算**：先画 1–2 张**不含颜色、字体、装饰皮肤**的 ASCII 骨架草图，算清紧凑窗口下的高度预算与未来扩展槽位，**请用户确认（或给出 1–2 个结构方案让用户拍板）后再进入 Stage 2**。
+6. **直接出码例外条款**：只有当用户明确要求*“跳过确认、直接出小样或写代码”*时，才允许在同一轮开始写代码；即便如此，仍**必须把上述架构方案显式打印在代码最前面**，作为全部布局与样式的硬依据。
+
+> 架构在 Stage 1 定稿（或由用户显式跳过确认）后，才进入 **Stage 2（Phase 1 – Phase 6）**：落地布局态、上“去 AI 味”视觉皮肤、按可扩展方式编码，并完成真实浏览器验收。
 
 ---
 
-## Phase 1：双态交互架构（拆分「浏览决策态」与「沉浸执行态」）
+## Stage 2 · Phase 1：从项目心流推导布局态（双态参考蓝图）
 
-不要用一套固定边框壳子强套全部页面。按用户的真实心流将系统拆为两种截然不同的结构态：
+不要用一套固定边框壳子强套全部页面。把 Stage 1 梳理出的用户心流落成清晰的结构态——大多数交互式工具天然分为 **浏览决策态** 与 **沉浸执行态**（具体有几种态与比例，以当前项目在 Stage 1 的心流分析为准）：
 
 ### 1.1 浏览决策态（首页 / 目录 / 仪表盘 / 列表 / 设置）
 - **用户意图**：了解全局、挑选任务、筛选对比、查阅详情、管理数据。
@@ -152,6 +154,7 @@ AI 生成的界面之所以常常让人觉得“不符合人类使用习惯”�
 ---
 
 ### 配套参考资料
+- Stage 1 架构先行输出模板（写代码/上皮肤之前用）：`./references/architecture-proposal-template.zh-CN.md`
 - 布局结构图、像素预算与 CSS 骨架：`./references/architecture-patterns.zh-CN.md`
 - 去 AI 味对照清单、3 秒扫视测试与控制台审计脚本：`./references/anti-ai-checklist.zh-CN.md`
 - 实战案例（多步表单向导，Phase 0–6 全程 + 实测前后对比）：`./references/worked-example-wizard.zh-CN.md`

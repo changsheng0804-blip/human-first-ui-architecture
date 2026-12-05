@@ -1,9 +1,9 @@
 ---
 name: human-first-ui-architecture
-description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS. Covers one-screen layouts, scrollbar ownership, anti-AI-slop restraint, and measured browser acceptance. Not for landing pages, articles, docs, or other content meant to be scrolled (适用于交互式工具类网页的 UI 架构设计与验收；不适用于官网、文章、文档等内容页).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 analyzes this specific project's protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content; Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先针对当前项目做主角判定、心流空间分配、滚动归属与骨架方案；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "changsheng"
 ---
 
@@ -13,9 +13,9 @@ metadata:
 
 > **Architecture before pixels. Humans before programmers. Restraint before decoration.**
 
-AI-generated interfaces rarely fail because of missing CSS tricks; they fail because the model draws a generic chrome shell first (thick header + wide sidebar + KPI card strip + placeholder side panel) and forces the real user task into whatever cramped box remains—often starving it with an internal scrollbar and visual clutter.
+AI-generated interfaces rarely fail because of missing CSS tricks; they fail because models **code as they go** ("做到哪里算哪里"): drawing a generic chrome shell first (thick header + wide sidebar + KPI card strip + placeholder side panel) and forcing the real user task into whatever cramped box remains—often starving it with an internal scrollbar and visual clutter.
 
-Follow these **7 phases (Phase 0 – Phase 6)** in order whenever designing or refactoring any interactive web interface, regardless of framework (vanilla HTML/CSS, React, Vue, Svelte, Next.js, Tailwind) or domain.
+Follow this **Two-Stage Workflow (Stage 1: Architecture First → Stage 2: Visual Skin, Content & Verification)** in order whenever designing or refactoring any interactive web interface, regardless of framework (vanilla HTML/CSS, React, Vue, Svelte, Next.js, Tailwind) or domain.
 
 ---
 
@@ -27,22 +27,24 @@ Follow these **7 phases (Phase 0 – Phase 6)** in order whenever designing or r
 
 ---
 
-## Phase 0: Pre-Code Architecture Spec (Mandatory Gate)
+## Stage 1 (Phase 0): Stop & Design Project Architecture First (Hard Gate)
 
-Before writing HTML, JSX, or CSS, output a **6-line Architecture Contract** in your reasoning or design note. Do not start coding until every line is answered concretely:
+**Never write production UI code, full CSS, or visual skins in the first pass.** When starting a new UI or refactoring an existing one, stop and deliver a **visible, project-specific Architecture Proposal** to the user using `./references/architecture-proposal-template.md` **before** implementing components or colors:
 
-1. **Target User & Real Device**: Who is using this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop viewport (budget for **1224×572** or **1280×680** compact laptop windows, not `1920×1080`)? (`1224×572` is an example value, not a universal spec — always replace it with your user's real tightest viewport.)
-2. **Screen Mode Classification**: Which screens belong to **Browse / Decision Mode** vs. **Focus / Execution Mode**? (Never force both into the same chrome shell.)
-3. **Primary Canvas Spatial Budget**: On the primary task screen at `572px` height, how many pixels remain for core content after subtracting top bars and bottom action bars? Target `>= 75%` of viewport height.
-4. **Scrollbar Ownership**: Which exact container owns vertical scrolling in each mode? Rule: **secondary panels/lists own scrollbars; the primary task canvas must remain unclipped and uncrowded.**
-5. **Progressive Disclosure Triggers**: Which secondary panels (inspectors, AI helpers, histories, quick-jump drawers) can be hidden initially and revealed *on demand* or *after* a user action instead of occupying empty placeholder columns?
-6. **Extensibility Slots**: Where will future navigation channels, modules, or tools plug in without shifting existing geometry or breaking the viewport budget?
+1. **Target User & Tightest Viewport**: Who uses this daily (non-technical domain user, analyst, editor, student, developer?) and what is the tightest real desktop window (e.g., `1224×572` or `1280×680`, not `1920×1080`)? Explicitly name which programmer-centric controls must be left out.
+2. **Protagonist Definition (Who Owns the Stage?)**: On each core screen, name the **single primary protagonist** that deserves `>= 75%` of visual attention and spatial budget, and demote everything else to supporting cast.
+3. **Project-Specific Flow Analysis (Flow-by-Flow Space Reallocation)**: Derive the actual user cognitive flows of *this* project (do not blindly copy a sidebar template). Specify across each flow which chrome stays, merges, or auto-hides so the protagonist never fights navigation for space.
+4. **Scrollbar & Progressive Disclosure Ownership**: Name the exact container that owns vertical scrolling in each flow (**secondary panels/lists own scrollbars; the primary prompt/canvas never gets starved or clipped**) and what auxiliary drawers/inspectors stay hidden until triggered.
+5. **Unstyled Structural Skeleton & Spatial Budget**: Present 1–2 crisp ASCII layout wireframes (no colors, fonts, or decorative skins yet) plus pixel budget math at the tightest viewport and extensibility slots—then **ask the user to confirm (or pick between 1–2 structural directions) before Stage 2**.
+6. **Direct-Build Exception**: Only if the user explicitly says *"skip planning/confirmation and code directly"* (or asks for a quick single-turn sample) may you code in the same turn—and even then, you **must still print this Architecture Proposal visibly above your code** so every layout decision obeys it.
+
+> Once Stage 1 is confirmed (or explicitly bypassed), enter **Stage 2 (Phases 1–6)**: lock layout mechanics, apply human-first visual skin, build with clean extensibility, and run browser verification.
 
 ---
 
-## Phase 1: Dual-State Interaction Architecture
+## Stage 2 · Phase 1: Derive Layout States From User Flows (Dual-State Reference Blueprint)
 
-Do not force every screen into one rigid "sidebar + header + box" frame. Separate the application by user cognitive flow into two distinct architectural states:
+Do not force every screen into one rigid "sidebar + header + box" frame. Map the flows identified in Stage 1 into clean structural states—for most interactive tools, this splits into **Browse / Decision Mode** vs. **Focus / Execution Mode** (adapt the count and proportions to fit your project's Stage 1 analysis):
 
 ### 1.1 Browse / Decision Mode (Home, Catalogs, Dashboards, Lists, Settings)
 - **User intent**: Orient, compare options, filter, inspect details, pick the next task, manage records.
@@ -152,6 +154,7 @@ Never treat UI work as finished from code inspection alone. Before concluding:
 ---
 
 ### Companion References
+- Stage 1 visible proposal template (before coding/styling): `./references/architecture-proposal-template.md`
 - Blueprints, pixel budgets & CSS skeletons: `./references/architecture-patterns.md`
 - Audit table, visual squint test & DevTools verification script: `./references/anti-ai-checklist.md`
 - Worked example (multi-step form wizard, Phase 0–6 with measured before/after): `./references/worked-example-wizard.md`

@@ -20,14 +20,14 @@ This skill gives every AI agent **one unified architectural mental model** befor
 
 > **Provenance**: distilled from a real refactor — a 13,889-question offline exam-prep system rebuilt to v4.1 (Dec 2026) under this architecture and verified in a real browser at `1224×572` with zero console errors.
 
-> **Scope (v1.2.0)**: for interactive tools people work in (workbenches, dashboards, editors, wizards, study/exam apps), not for landing pages, articles, or docs. All pixel values are defaults from the origin project; replace them with your own measured values.
+> **Scope (v1.3.0)**: for interactive tools people work in (workbenches, dashboards, editors, wizards, study/exam apps), not for landing pages, articles, or docs. All pixel values are defaults from the origin project; replace them with your own measured values.
 
 ---
 
 ## Core Architecture Pillars
 
-1. **Pre-Code Architecture Contract (Phase 0)**: Force a concrete 6-line spec (real user & device, mode split, `572px` height budget, scrollbar owner, progressive triggers, extensibility slots) before coding.
-2. **Dual-State Architecture (Phase 1)**: Separate **Browse / Decision Mode** (slim persistent rail + `100dvh` 0px-shift shell) from **Focus / Execution Mode** (auto-hide rail + merged `44px` header with `2px` edge progress + anchored `52px` footer + solo-to-progressive-split canvas).
+1. **Stage 1 Architecture-First Gate (Stop Before Coding Content or Visual Skin)**: Refuse to "code as you go." Analyze *this* project's real user, protagonist (>= 75% attention), flow-by-flow space reallocation, scroll ownership, and unstyled ASCII wireframe first—confirm architecture before applying colors or writing components.
+2. **Flow-Derived Dual-State Architecture (Phase 1)**: Map project flows into clean states—typically **Browse / Decision Mode** (slim persistent rail + `100dvh` 0px-shift shell) vs. **Focus / Execution Mode** (auto-hide rail + merged `44px` header with `2px` edge progress + anchored `52px` footer + solo-to-progressive-split canvas).
 3. **Viewport Budget & Scrollbar Sovereignty (Phase 2)**: Compute layout budgets for `1224×572` first, pass `min-height: 0` consistently, keep primary task prompts unclipped with zero internal scrollbars, and dynamically paginate dense lists so bottom rows are never sliced.
 4. **Human-First Restraint ("Anti-AI-Slop", Phase 3)**: Single domain-authentic palette by default, max 1 solid primary CTA per screen, connected segmented controls, zero decorative pills/emojis, 1px hairline grids, uniform linear SVG icons, `>= 13px` type floor + `tabular-nums`, two-tier contrast floors (body `>= 4.5:1`, large text & purely secondary metadata `>= 3:1`), and direct microcopy.
 5. **Day-1 Extensibility & Verification Gate (Phase 4–6)**: Config-driven `main`/`foot` navigation registries, adaptive `auto-fill` grids with icon fallbacks, single-layer clean code, native `<dialog closedby="any">` & scoped `startViewTransition()`, and mandatory browser verification at `1224×572`, `1440×900`, and `390×844`.
@@ -44,6 +44,8 @@ human-first-ui-architecture/
 ├── README.zh-CN.md                           # Documentation (Simplified Chinese)
 ├── LICENSE                                   # MIT License
 └── references/
+    ├── architecture-proposal-template.md       # Stage 1 visible architecture proposal template (EN)
+    ├── architecture-proposal-template.zh-CN.md # Stage 1 visible architecture proposal template (ZH-CN)
     ├── architecture-patterns.md              # Dual-state CSS skeletons & patterns (EN)
     ├── architecture-patterns.zh-CN.md        # Dual-state CSS skeletons & patterns (ZH-CN)
     ├── anti-ai-checklist.md                  # AI smell audit & DevTools script (EN)
