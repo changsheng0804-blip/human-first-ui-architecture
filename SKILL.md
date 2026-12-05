@@ -1,6 +1,6 @@
 ---
 name: human-first-ui-architecture
-description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 names this project's interaction essence, treats screen space, attention and user effort as finite budgets, writes explicit trade-offs, then derives the protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content, showing the user its understanding, trade-offs, and an early mock at visible checkpoints (human in the loop); Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先理解当前项目的交互本质，把空间、注意力、操作当作有限预算做取舍，再做主角判定、心流空间分配、滚动归属与骨架方案，并在可见的检查点把理解、取舍和小样亮给用户（人在环中）；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage, human-in-the-loop workflow: Stage 1 treats screen space, attention, and effort as finite budgets, articulates interaction essence, protagonist, trade-offs, scroll ownership, and an unstyled wireframe BEFORE coding, then pauses for confirmation; Stage 2 validates one key-screen mock (or 1-2 visual samples) before full build and browser verification. Not for landing pages, articles, or docs (强制“先整体架构、再小样手感、后全量开发”的人在环中两阶段工作流：把空间、注意力、操作作为有限预算，先亮出项目理解、取舍与无皮肤骨架并确认，再做关键屏小样确认与去 AI 味全量验证。不适用于官网、文章、文档).
 license: MIT
 metadata:
   version: "1.4.0"
@@ -37,22 +37,18 @@ UI is the most direct channel between humans and machines, so designing it shoul
 
 **Anti-pattern: wish-granting design.** The AI works heads-down and reveals the result all at once, like a wish waiting to be granted — the user never sees how it understood the project or why it laid things out that way, and can only say "like" or "don't like" to the finished product.
 
-**Visibility is mandatory; approval is adjustable.** Every step from understanding to design rationale to mock must be put in front of the user with an invitation to respond — but not every step must stop and wait for sign-off. Default: checkpoint ② pauses for a response; ① and ③ are shown and work continues, changing whenever the user chimes in. Users who want more say get more pauses, users who want fewer interruptions get fewer, but **showing and inviting is never skipped**.
+**Visibility is mandatory; approval pauses are unambiguous.** By default, stop and wait for user input at **two concrete pauses** (users who want even faster iteration can explicitly say *"skip confirmation and build directly"*):
 
-This skill talks with the user at three checkpoints, each one **visible and explicit**:
+| Checkpoint | Turn Rhythm (Default) | What the AI shows | What the user is asked |
+|---|---|---|---|
+| ① Understanding & ② Trade-offs (Stage 1) | **Pause 1 (End of Stage 1)** — show ① + ② together and stop *(pause after ① first only if requirements are genuinely unclear)* | One-sentence interaction essence, protagonist (`>= 75%`), ranked trade-offs, won't-do list, rejected alternative, and unstyled ASCII skeleton | "Did I understand right, and do you agree with what we give up?" |
+| ③ Early Mock (Early Stage 2) | **Pause 2 (Before full build)** — build **only** the mock/samples and stop for feel feedback | **1 interactive mock of the single most important screen** (or **1–2 lightweight visual samples** when aesthetic direction is open), screenshot at tightest viewport, and how it honors the trade-offs | "Does it feel right in use?" — adjust on feedback, then build remaining screens |
 
-| Checkpoint | What the AI shows | What the user is asked |
-|---|---|---|
-| ① Understanding (start of Stage 1) | One-sentence interaction essence + answers to the four questions + the chosen protagonist | "Did I understand this right?" — correcting understanding is cheapest, so do it first |
-| ② Trade-offs (end of Stage 1) | Recommended structure, trade-off table, won't-do list, rejected alternative, ASCII skeleton | "Do you agree with what we give up?" |
-| ③ Mock (early Stage 2) | One interactive mock of the single most important screen, a screenshot at the tightest viewport, and a note on how it honors each trade-off | "Does it feel right in use?" — adjust on feedback, then build the remaining screens |
-
-How to talk:
-- **Use the user's words, not jargon**: say "while answering, the sidebar tucks away and the question gets the whole screen," not "focus-mode rail auto-hide."
-- **Make every question answerable in a few words**: offer the recommended answer so the user can reply "yes" or change one thing.
-- **Write corrections back into the proposal**: if the understanding changes, re-derive the trade-offs and skeleton — don't just patch code.
-- **Show the process in stages, never one big reveal**: understanding, trade-offs, skeleton, and mock appear in turn, each with one line of "why I did it this way."
-- **Don't skip it when unattended**: print all three artifacts and end the delivery with "trade-offs for you to confirm afterwards," so the user can still veto.
+How to collaborate:
+- **Respect the user's attention budget too**: keep Stage 1 scannable (~30–40 lines visible), lead with a 2–3 sentence plain-language summary, and use the user's words—not CSS jargon (*"while answering, the sidebar tucks away"*, not *"focus-mode rail auto-hide"*).
+- **Make questions answerable in a few words**: commit to one recommended direction so the user can reply "yes" or tweak one line.
+- **Write corrections back into the proposal**: if understanding or trade-offs change, re-derive the skeleton before editing code.
+- **When unattended or told "just build it"**: never drop checkpoints—run a consistency self-check, print the full Stage 1 Architecture Proposal visibly above your code, and end with *"trade-offs for you to confirm afterwards"* so the user can still veto.
 
 ---
 
@@ -80,13 +76,9 @@ How to talk:
 5. **Flow-by-Flow Space Reallocation**: Derive the actual user flows of *this* project (do not blindly copy a sidebar template). Specify across each flow which chrome stays, merges, or auto-hides so the protagonist never fights navigation for space.
 6. **Scrollbar & Progressive Disclosure Ownership**: Name the exact container that owns vertical scrolling in each flow (**secondary panels/lists own scrollbars; the primary prompt/canvas never gets starved or clipped**) and what auxiliary drawers/inspectors stay hidden until triggered.
 7. **Unstyled Structural Skeleton & Spatial Budget**: Present 1–2 crisp ASCII wireframes (no colors, fonts, or decorative skins yet) plus pixel budget math at the tightest viewport and extensibility slots.
-8. **AI Recommends, Human Can Veto**: The proposal must commit to **one recommended structure** with its trade-off reasoning — never just a menu of options for the user to pick from.
-   - User present: run checkpoints ① and ② from the Second Principle — after items 1–3, show them and ask "did I understand this right?" (you may keep working while waiting); after items 4–7 ask "do you agree with what we give up?" — and enter Stage 2 once they respond or correct.
-   - User explicitly said "just build it / don't ask / skip confirmation", or you are running unattended: self-review first (check items 1–4 for consistency and that the trade-offs actually show up in the skeleton), **print the Architecture Proposal visibly above your code** as the basis for implementation, then continue; end the delivery with "trade-offs for you to confirm afterwards."
+8. **AI Recommends, Human Can Veto**: Commit to **one recommended structure** with its trade-off reasoning (never dump an unranked menu of options), then follow the **Pause 1 / Pause 2** rhythm in the Second Principle before building the rest of the app.
 
-> **Stage 2 opens with checkpoint ③**: build a mock of only the single most important screen, show a screenshot and how it honors the trade-off table, invite the user to try it and chime in, then build the rest.
-
-> Once Stage 1 is confirmed (or explicitly bypassed), enter **Stage 2 (Phases 1–6)**: lock layout mechanics, apply human-first visual skin, build with clean extensibility, and run browser verification.
+> Once Stage 1 is confirmed (or explicitly bypassed), enter **Stage 2 (Phases 1–6)**: start with **Checkpoint ③** (1 core-screen mock or 1–2 visual samples -> **Pause 2** for feel feedback), then build the full extensible system and run browser verification.
 
 ---
 

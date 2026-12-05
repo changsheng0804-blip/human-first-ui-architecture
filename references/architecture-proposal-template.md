@@ -11,65 +11,34 @@ Use this template in **Stage 1** whenever starting a new web tool or refactoring
 ```markdown
 ## Stage 1: Interaction Architecture Proposal (No Skin / No Code Yet)
 
-> Open with 2–3 plain-language sentences: what I understand this project to be, how I plan to lay it out, and the biggest trade-off. The tables below are for readers who want the detail.
+> Lead with 2–3 plain-language sentences: what this tool is, how I plan to arrange space around the protagonist, and the biggest trade-off. Keep the whole output under ~40 lines so you respect the user's attention budget.
 
-### 0. Interaction Essence (Checkpoint ①: confirm my understanding)
-- **One-sentence essence**: <e.g., long, highly repetitive practice where progress comes from revisiting mistakes>
-- **How often / how long per session**: <e.g., daily, 30–90 minutes>
-- **What counts as success**: <e.g., fewer repeated mistakes, passing the exam>
-- **Worst mistake**: <e.g., a question clipped out of view; option labels that don't match the explanations>
-- **Please confirm**: <"Did I understand this right? Correct any line in a few words.">
+### 1. Understanding & Baseline (Checkpoint ①)
+- **Interaction essence**: <1 sentence + frequency / session length / success / worst mistake>
+- **User & tightest viewport**: <real user, tightest desktop window (e.g., `1224×572`), dev toys excluded (e.g., no theme switcher)>
 
-### 1. Target User & Real Viewport Baseline
-- **Primary user**: <e.g., operations analyst / HR coordinator / non-technical domain learner>
-- **Tightest real desktop window**: <e.g., 1280×680 or 1224×572> (plus mobile fallback `390×844` if applicable)
-- **Developer-chrome exclusions**: <controls deliberately omitted, e.g., no Light/Dark switcher, no raw debug panels>
+### 2. Protagonist, Flows & Scroll Ownership
+- **Protagonist (`>= 75%` space & first glance)** *(sorted by frequency × importance)*: `<core task per view>` (supporting cast: `<what shrinks, hides, or moves to on-demand drawers>`)
+- **Flow-by-flow space shift**: `<Flow A layout & visible chrome>` → `<Flow B layout & what disappears/merges>`
+- **Scroll & disclosure rules**: Never clips/scrolls: `<protagonist>`; Owns scroll: `<secondary pane/grid>`; Hidden until triggered: `<inspector/overlays>`; Safety valve: `<how zoom >= 125% / Large text releases height lock>`
 
-### 2. Protagonist Definition (Who Owns the Stage?)
-Sort first by frequency × importance: frequent and important → protagonist; important but rare → secondary page/overlay; frequent but unimportant → shortcut/small entry; neither → delete or move to Settings.
-
-| Screen / View | Primary Protagonist (>= 75% attention) | Supporting Cast (Secondary / On-Demand) |
-|---|---|---|
-| `<View A>` | `<single core task>` | `<navigation, filters, metadata>` |
-| `<View B>` | `<single core work canvas>` | `<inspector, history, quick-jump>` |
-
-### 2b. Trade-off Table & Three Budgets (Checkpoint ②: confirm what we give up)
-| Rank | To get (X) | We give up (Y) | Because (Z) | Budget spent |
+### 3. Trade-Offs & Design Budgets (Checkpoint ②)
+| Rank | To get (X) | We give up (Y) | Because (Z) | Budget |
 |---|---|---|---|---|
 | 1 | `<top priority>` | `<what we drop>` | `<reason>` | space / attention / effort |
 | 2 | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... |
+- **Won't-do & rejected**: Won't do `<items>`; Rejected `<1 alternative>` because `<reason>`
+- **Attention & effort budget**: `<1 focal point, 1 solid CTA, <= 3 type sizes; actions & mouse travel per high-frequency task>`
 
-- **Won't-do list**: <features or decoration deliberately left out>
-- **Considered and rejected**: <alternative + why it lost>
-- **Attention budget**: <focal points, solid CTAs, accent-color uses, type sizes per screen>
-- **Effort budget**: <actions per high-frequency task; does the mouse need to move?>
+### 4. Unstyled Skeleton & Questions for You
+<1–2 compact ASCII wireframes (no colors/skins) showing tightest-viewport pixel budget + future extensibility slot>
 
-### 3. Flow-by-Flow Space Reallocation
-- **Flow 1 — <e.g., Orient & Select>**:
-  - Layout state: <e.g., slim nav rail + compact topbar + bounded catalog>
-  - Chrome present / merged / hidden: <explicitly state what stays and what hides>
-- **Flow 2 — <e.g., Deep Execution / Editing>**:
-  - Layout state: <e.g., full-width focus canvas, auto-hidden nav rail, merged bar>
-  - Before primary action vs. after action: <e.g., solo centered stage -> progressive split>
-
-### 4. Scrollbar & Disclosure Ownership
-- **Never scrolls (or never clips)**: `<primary canvas / prompt / active editor header>`
-- **Owns vertical scrolling**: `<secondary inspector pane / bounded module grid / master-detail body>`
-- **Progressive disclosure triggers**: `<what stays hidden until clicked or submitted>`
-- **Overflow safety valve**: `<how zoom >= 125% or Large text releases the height lock gracefully>`
-
-### 5. Unstyled Structural Skeleton (Wireframe Only — No Colors/Skins)
-<1-2 clean ASCII layout diagrams showing regions, height budget at tightest desktop viewport, and primary CTA placement>
-
-### 6. Recommendation, Extensibility & Questions for You
-- **I recommend**: <one committed structure + one-line reason (never just a menu of options)>
-- **Future module slot**: <where new channels/modules attach without moving outer chrome>
-- **Please answer (a few words is enough)**:
-  1. Did I understand the project right?
-  2. Do you agree with what we give up?
-  3. <at most one genuinely open structural choice, with my recommendation>
-- **Next**: after you confirm, I build a mock of only the most important screen (Checkpoint ③) and show you a screenshot before building the rest.
+- **I recommend**: `<one committed structure + one-line reason>`
+- **Please confirm (a few words is enough)**:
+  1. Did I understand right, and do you agree with what we give up?
+  2. `<at most 1 open choice, with my recommendation>`
+- **Next (Checkpoint ③)**: After your OK, I will build **only** 1 interactive mock of the key screen (or 1–2 visual samples if aesthetic direction is open) and show a screenshot for feel feedback before building the rest.
 ```
 
 ---

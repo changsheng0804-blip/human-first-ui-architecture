@@ -1,6 +1,6 @@
 ---
 name: human-first-ui-architecture
-description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage workflow: Stage 1 names this project's interaction essence, treats screen space, attention and user effort as finite budgets, writes explicit trade-offs, then derives the protagonist, flow-based spatial allocation, scroll ownership, and wireframe BEFORE coding content, showing the user its understanding, trade-offs, and an early mock at visible checkpoints (human in the loop); Stage 2 applies human-first visual restraint, extensibility, and browser verification. Not for landing pages, articles, docs, or other content meant to be scrolled (强制“先整体交互架构定稿，再上视觉皮肤与业务代码”两阶段工作流：Stage 1 先理解当前项目的交互本质，把空间、注意力、操作当作有限预算做取舍，再做主角判定、心流空间分配、滚动归属与骨架方案，并在可见的检查点把理解、取舍和小样亮给用户（人在环中）；Stage 2 再做去 AI 味设计与浏览器验收。不适用于官网、文章、文档等内容页).
+description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage, human-in-the-loop workflow: Stage 1 treats screen space, attention, and effort as finite budgets, articulates interaction essence, protagonist, trade-offs, scroll ownership, and an unstyled wireframe BEFORE coding, then pauses for confirmation; Stage 2 validates one key-screen mock (or 1-2 visual samples) before full build and browser verification. Not for landing pages, articles, or docs (强制“先整体架构、再小样手感、后全量开发”的人在环中两阶段工作流：把空间、注意力、操作作为有限预算，先亮出项目理解、取舍与无皮肤骨架并确认，再做关键屏小样确认与去 AI 味全量验证。不适用于官网、文章、文档).
 license: MIT
 metadata:
   version: "1.4.0"
@@ -37,22 +37,18 @@ UI 是最直接的人机交互通道，设计它的过程本身也应该是一�
 
 **反模式：许愿式设计。** AI 埋头做完，最后一次性揭晓结果，像许了个愿等开奖——用户看不到它怎么理解项目、为什么这样排，只能对成品说“喜欢 / 不喜欢”。
 
-**可见是硬要求，审批是可调的。** 从理解、思路到小样，每一步都必须摆到用户面前、邀请回应；但不是每一步都要停下来等批准。默认：② 取舍确认停下等回应；① 和 ③ 亮出来后可以继续往下做，用户随时插话就随时改。用户想多参与就多停，想少被打扰就少停，但**展示与邀请永远不省略**。
+**可见是硬要求，停顿节奏必须无歧义。** 默认在 **两处关键节点明确停下等用户确认**（若用户明确要求“跳过确认直接做完”，才走不暂停路径）：
 
-本技能在三个检查点和用户交流，每次都要**明显、可见**：
+| 检查点 | 默认回合节奏 | AI 拿出来的东西 | 请用户回应的事 |
+|---|---|---|---|
+| ① 理解与 ② 取舍（Stage 1） | **第 1 次停顿（Stage 1 结尾）**——同一轮亮出 ① + ② 后停下等确认 *（仅当需求本身极度模糊时，先在 ① 后单停一轮）* | 一句话交互本质、主角（`>= 75%`）、排序取舍表、不做清单、被否决方案与无皮肤 ASCII 骨架 | “我理解得对吗？这些放弃你同意吗？” |
+| ③ 小样试手感（Stage 2 早期） | **第 2 次停顿（全量开发之前）**——只做小样并停下等反馈 | **1 个最关键界面的可交互小样**（或审美方向未定时给 **1–2 个轻量对比小样**），附最紧窗口截图，并标出如何兑现取舍表 | “上手感觉对吗？”——按反馈改完，再铺开其余界面 |
 
-| 检查点 | AI 拿出来的东西 | 请用户回应的事 |
-|---|---|---|
-| ① 理解确认（Stage 1 开头） | 一句话交互本质 + 四个问题的答案 + 判定的主角 | “我理解得对吗？”——纠正理解最便宜，越早越好 |
-| ② 取舍确认（Stage 1 结尾） | 推荐方案、取舍表、不做清单、被否决的方案、ASCII 骨架 | “这些放弃你同意吗？” |
-| ③ 小样确认（Stage 2 早期） | 只做 1 个最关键界面的可交互小样，附最紧窗口截图，并逐条标出它如何兑现取舍表 | “上手感觉对吗？”有意见就改，再铺开其余界面 |
-
-交流的写法：
-- **用用户的语言，不用术语**：说“做题时侧栏自动收起，把整块屏幕给题目”，不说“沉浸态 rail auto-hide”。
-- **把问题问到几个字就能回答**：给出推荐答案，让用户可以只回“对”或只改一处。
-- **用户的修正要写回方案**：改了理解，就重推取舍和骨架，不要只改代码。
-- **过程分段可见，不要最后一次性揭晓**：理解、取舍、骨架、小样依次亮出，每段都说一句“我为什么这样做”。
-- **无人值守时也不跳过**：把这三份东西原样打印出来，并在交付末尾列出“需要你事后确认的取舍”，让用户回头还能否决。
+协作准则：
+- **尊重用户自己的注意力预算**：Stage 1 可见输出控制在 30–40 行内，开头先用 2–3 句大白话讲清要点；用用户的语言不用技术黑话（说“做题时侧栏收起”，不说“沉浸态 rail auto-hide”）。
+- **把问题问到几个字就能答**：只给一个明确的推荐方案，让用户可以只回“同意”或改其中一句。
+- **用户修正必须写回方案**：理解或取舍有变，先重推骨架，不要只补代码。
+- **无人值守或明确要求“直接全做完”时**：不省略检查点——先自审一致性，**把 Stage 1 架构方案原样打印在代码最前面**，末尾附上“需要你事后确认的取舍”，让用户仍保留否决权。
 
 ---
 
@@ -80,13 +76,9 @@ UI 是最直接的人机交互通道，设计它的过程本身也应该是一�
 5. **按心流拆空间（Flow-by-Flow）**：从**当前项目真实的用户心流**出发推演（不要盲目套同一张侧栏模板），说明在不同心流下，哪些导航/顶栏/辅助区保留、合并或自动退场。
 6. **滚动条归属与渐进揭示**：锁定每个心流里哪一块负责垂直滚动（**滚动权留给次要面板或目录列表，绝不把核心工作区压出滚动条或首行裁切**），以及哪些辅助面板在动作触发前先隐藏、不占空占位列。
 7. **无皮肤骨架图与像素预算**：画 1–2 张**不含颜色、字体、装饰**的 ASCII 骨架草图，算清最紧窗口下的高度预算与未来扩展槽位。
-8. **AI 推荐，人可否决**：方案必须给出**一个推荐结构**及其取舍理由，不能只摆出几个选项让用户自己挑。
-   - 用户在场：按第二原则的检查点 ①② 与用户交流——第 1–3 条写完先亮出来并问“我理解得对吗”（可边等边往下推），第 4–7 条写完问“这些放弃你同意吗”，得到回应或修正后再进 Stage 2。
-   - 用户明确说“直接做 / 别问我 / 跳过确认”，或处于无人值守的自动任务：先自审（逐条核对第 1–4 条是否自洽、取舍是否落到了骨架图上），**把架构方案原样打印在代码最前面**作为实现依据，然后继续；交付末尾列出“需要你事后确认的取舍”。
+8. **AI 推荐，人可否决**：方案必须给出**一个明确推荐结构**及取舍理由（不要只丢给用户一排选项），然后严格按第二原则的 **第 1 次 / 第 2 次停顿**节奏推进，再铺开其余页面。
 
-> **Stage 2 的第一步是检查点 ③**：先只做 1 个最关键界面的小样，截图给用户看、说明它如何兑现取舍表，邀请用户试用和插话，再铺开其余界面。
-
-> 架构在 Stage 1 定稿（或由用户显式跳过确认）后，才进入 **Stage 2（Phase 1 – Phase 6）**：落地布局态、上“去 AI 味”视觉皮肤、按可扩展方式编码，并完成真实浏览器验收。
+> Stage 1 确认（或由用户显式跳过）后，进入 **Stage 2（Phase 1 – Phase 6）**：先落 **检查点 ③**（只做 1 个关键界面小样或 1–2 个风格小样 → **第 2 次停顿**等手感反馈），再做全量可扩展编码与真实浏览器验收。
 
 ---
 
