@@ -34,11 +34,11 @@
 
 ## 3. 浏览器控制台 / Playwright / BrowserOS 量化审计脚本
 
-将下方脚本依次在 **`1224×572`**、**`1440×900`** 和 **`390×844`** 视口下运行，按需替换 `PRIMARY_SEL` 与 `SHELL_SEL` 选择器：
+将下方脚本依次在 **`1224×572`**、**`1440×900`** 和 **`390×844`** 视口下运行。可按需替换 `SHELL_SEL`，但 **`PRIMARY_SEL` 必须严格保持 `'[data-primary-canvas]'`**（fail-closed，禁止回退命中 `main`）：
 
 ```js
 (() => {
-  const PRIMARY_SEL = '[data-primary-canvas], main, .primary-pane';
+  const PRIMARY_SEL = '[data-primary-canvas]';
   const SHELL_SEL = '.app-shell, .topbar, .nav-rail';
 
   const docOverflowY = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -83,6 +83,7 @@
 ```
 
 ### 硬性通过标准
+- **Fail-closed 标签原则**：若 `primaryOverflowY`、`primaryHeightPx` 或 `viewportSharePct` 返回 `null`，说明未打 `[data-primary-canvas]`，**直接判定未通过**。
 - **桌面浏览态（`1224×572` 与 `1440×900`）**：`docOverflowY <= 0`、`docOverflowX <= 0`、`minFontPx >= 13`，切换所有标签页时 `shellRects` 坐标零位移（`0px`）。
 - **桌面沉浸态（`1224×572`）**：辅助面板未展开前 `primaryOverflowY <= 0`、核心舞台高度占比 `viewportSharePct >= 75`、`minFontPx >= 13`。
 - **移动端（`390×844`）**：`docOverflowX <= 0`、`minFontPx >= 13`，所有可点按钮完整可触达、无横向拖拽。

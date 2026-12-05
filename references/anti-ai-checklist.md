@@ -34,11 +34,11 @@ Open a screenshot at `1224×572` (not zoomed out at `1920×1080`) and squint for
 
 ## 3. Programmatic Layout Audit Script (DevTools / Playwright / BrowserOS)
 
-Run this in the browser console across **`1224×572`**, **`1440×900`**, and **`390×844`**. Customize selectors (`PRIMARY_SEL`, `SHELL_SEL`) for your app:
+Run this in the browser console across **`1224×572`**, **`1440×900`**, and **`390×844`**. Customize `SHELL_SEL` for your app, but keep `PRIMARY_SEL = '[data-primary-canvas]'` strict (fail-closed — never fall back to `main`):
 
 ```js
 (() => {
-  const PRIMARY_SEL = '[data-primary-canvas], main, .primary-pane';
+  const PRIMARY_SEL = '[data-primary-canvas]';
   const SHELL_SEL = '.app-shell, .topbar, .nav-rail';
 
   const docOverflowY = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -83,6 +83,7 @@ Run this in the browser console across **`1224×572`**, **`1440×900`**, and **`
 ```
 
 ### Pass Thresholds
+- **Fail-closed tagging**: `primaryOverflowY`, `primaryHeightPx`, or `viewportSharePct` returning `null` means `[data-primary-canvas]` is missing — **gate NOT passed**.
 - **Desktop Browse (`1224×572` & `1440×900`)**: `docOverflowY <= 0`, `docOverflowX <= 0`, `minFontPx >= 13`, `shellRects` unchanged (`0px` shift) across every browse tab.
 - **Desktop Focus (`1224×572`)**: `primaryOverflowY <= 0` before secondary inspector opens, `viewportSharePct >= 75` for active stage, `minFontPx >= 13`.
 - **Mobile (`390×844`)**: `docOverflowX <= 0`, `minFontPx >= 13`, all interactive controls reachable without horizontal panning.
