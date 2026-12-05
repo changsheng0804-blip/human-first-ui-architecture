@@ -1,0 +1,97 @@
+# 人类优先的前端 UI 与交互架构技能（Human-First UI Architecture）
+
+[English](./README.md) | **简体中文**
+
+> **先定交互架构，再画像素细节；先看真实人类，再谈程序员习惯；用信息主权与留白代替装饰。**
+
+一套可跨项目、跨前端技术栈、跨 AI 编程助手复用的个人 **UI 与交互架构通用技能包**（提供 **中文 `SKILL.zh-CN.md`** 与 **英文 `SKILL.md`** 双版本），用于统一不同 AI 模型在构建前端界面时的整体交互架构思维，彻底根治“AI 拼装感”和反人类使用习惯。
+
+---
+
+## 为什么要沉淀这套技能？
+
+不同 AI 在做前端页面时，常常带着完全相同的 4 个毛病：
+1. **先画外壳、反客为主**：不管什么功能都套进“粗顶栏 + 宽侧栏 + 进度卡片 + 右侧空占位框”，把真正的主任务区挤成带滚动条的小盒子，甚至首行被裁切。
+2. **拿装饰当层级**：到处贴彩色圆角胶囊、卡片套卡片边框、用彩色系统 Emoji 当图标，噪点极高，真正该看的内容反而藏在后面。
+3. **按程序员思维做开关**：给非技术普通用户强塞“跟随系统 / 浅色 / 深色”切换、多套主题或调试信息。
+4. **只按 1080p 脑补页面**：忽略 `1224×572` / `1280×680` 等紧凑笔记本真实窗口，导致页面一打开就出现整页滚动或列表半行裁切。
+
+本技能把经过真实浏览器像素级打磨的架构方法论沉淀为标准 `SKILL.md`，让任何 AI 动手写代码前先对齐同一套空间主权与人机工程准则。
+
+---
+
+## 核心方法论（Phase 0 – Phase 6）
+
+1. **代码前 6 行架构门禁（Phase 0）**：动手写 CSS/组件前，先明确真实用户、紧凑窗口尺寸、工作态划分、主画布空间占比、滚动条归属与未来扩展插槽。
+2. **双态交互架构（Phase 1）**：严格拆分 **浏览决策态**（瘦身常驻侧栏 + `100dvh` 零位移切页）与 **沉浸执行态**（自动隐藏侧栏 + `44px` 合并顶栏配 `2px` 贴边进度线 + `52px` 锚定底栏 + 动作前居中独享 / 动作后渐进分栏）。
+3. **紧凑视口预算与滚动条主权（Phase 2）**：以 `1224×572` 为基准算高度预算，逐层传递 `min-height: 0`，滚动条只给次要面板或自适应分页列表，绝不压迫核心工作区。
+4. **面向真实用户与“去 AI 味”六条铁律（Phase 3）**：克制程序员偏好开关、同屏零重复控件与指标、兼顾键盘流与鼠标零位移；单一领域浅色基调、一屏最多 1 个实心主按钮、分段控件、清零装饰胶囊与 Emoji、1px 发丝线网格、单字体 + `tabular-nums` + `>= 13px` 底线、直白微文案。
+5. **原生可扩展性与现代基元（Phase 4–5）**：配置驱动的 `main`/`foot` 导航注册表、`auto-fill` 网格与兜底图标、单层干净源码（禁止叠补丁覆写）、原生 `<dialog closedby="any">` 与局部 `startViewTransition()`。
+6. **强制三端验收门禁（Phase 6）**：在 `1224×572`、`1440×900`、`390×844` 运行内置控制台审计脚本并做 3 秒视觉扫视复核。
+
+---
+
+## 仓库目录结构（中英双版）
+
+```text
+human-first-ui-architecture/
+├── SKILL.md                                  # 英文主技能文件（默认标准入口）
+├── SKILL.zh-CN.md                            # 简体中文完整版技能文件
+├── README.md                                 # 英文仓库说明
+├── README.zh-CN.md                           # 中文仓库说明
+├── LICENSE                                   # MIT 开源协议
+└── references/
+    ├── architecture-patterns.md              # 英文架构模式、像素预算与 CSS 骨架
+    ├── architecture-patterns.zh-CN.md        # 中文架构模式、像素预算与 CSS 骨架
+    ├── anti-ai-checklist.md                  # 英文去 AI 味对照清单与审计脚本
+    └── anti-ai-checklist.zh-CN.md            # 中文去 AI 味对照清单与审计脚本
+```
+
+---
+
+## 一键安装到各类 AI 编程工具
+
+### 1. Google Antigravity（全局技能或单项目技能）
+
+```bash
+# 全局安装（所有工作区生效）
+git clone https://github.com/changsheng0804-blip/human-first-ui-architecture.git \
+  ~/.gemini/config/skills/human-first-ui-architecture
+
+# 或安装到单个项目仓库
+git clone https://github.com/changsheng0804-blip/human-first-ui-architecture.git \
+  .agents/skills/human-first-ui-architecture
+```
+
+### 2. Claude Code
+
+```bash
+git clone https://github.com/changsheng0804-blip/human-first-ui-architecture.git \
+  ~/.claude/skills/human-first-ui-architecture
+```
+
+### 3. OpenAI Codex CLI / Cursor / 其他支持 `SKILL.md` 的 Agent
+
+```bash
+git clone https://github.com/changsheng0804-blip/human-first-ui-architecture.git \
+  ~/.agents/skills/human-first-ui-architecture
+```
+
+### 切换默认中文版入口（可选）
+
+大多数工具默认读取仓库根目录的 `SKILL.md`（其触发描述已同时覆盖中英文关键词）。如果你希望工具默认直接加载全中文版 `SKILL.zh-CN.md`，安装后执行一行即可：
+
+```bash
+cd ~/.gemini/config/skills/human-first-ui-architecture   # 替换为你的安装目录
+cp SKILL.zh-CN.md SKILL.md
+```
+
+---
+
+## 推荐搭配技能
+
+本技能专注解决**整体交互架构、空间主权与克制美学**，可与以下技能无缝叠加：
+- **`gemini-frontend-design`**：负责视觉气质、字体编排与设计细节抛光；
+- **`modern-web-guidance`**：负责现代 Web 原生 API（`<dialog closedby="any">`、View Transitions、无障碍与性能规范）。
+
+**推荐顺序**：先按 `human-first-ui-architecture`（Phase 0–2）定死双态骨架与视口预算，再在安全边界内做视觉风格与现代交互增强。
