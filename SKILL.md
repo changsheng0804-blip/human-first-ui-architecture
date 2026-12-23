@@ -3,7 +3,7 @@ name: human-first-ui-architecture
 description: Plan and audit the UI architecture of interactive web tools (workbenches, dashboards, editors, form wizards, study/exam apps) before writing CSS or styling skins. Enforces a two-stage, human-in-the-loop workflow: Stage 1 treats screen space, attention, and effort as finite budgets, articulates interaction essence, protagonist, trade-offs, scroll ownership, and an unstyled wireframe BEFORE coding, then pauses for confirmation; Stage 2 validates one key-screen mock (or 1-2 visual samples) before full build and browser verification. Not for landing pages, articles, or docs (强制“先整体架构、再小样手感、后全量开发”的人在环中两阶段工作流：把空间、注意力、操作作为有限预算，先亮出项目理解、取舍与无皮肤骨架并确认，再做关键屏小样确认与去 AI 味全量验证。不适用于官网、文章、文档).
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: "changsheng"
 ---
 
@@ -147,6 +147,48 @@ All seven are corollaries of the attention budget: every extra color block, pill
 6. **Two-Tier Contrast Floors (WCAG ratios, measured on rendered pixels)**: Body text and primary controls **≥ 4.5:1**; large text (≥ 18px) and purely secondary metadata **≥ 3:1**; disabled controls exempt. The muted-grey habit is the most common failure the font-size floor cannot catch — a `13px` helper in `#7d93a6` on a mist-blue canvas measures only `2.85:1` and reads as a smudge (see `./references/worked-example-wizard.md` for a measured before/after). On gradient or image backgrounds, never compute contrast from an ancestor's `background-color`; sample rendered pixels or verify by eye.
 7. **Direct, Calm Microcopy**: Cut filler ("Welcome back!", "Get started with...", "Powered by...", excessive em-dashes `—`). Label buttons with exact outcomes (`Start Practice →`, `Export Backup`, `Retry Wrong Items`).
 
+### 3.3 Interface Economy & Microcopy (merged from `gwevans/skills` → `deslop-ui`)
+
+Applies to every screen you build or clean up. These rules extend 3.1–3.2; when they conflict with the project's own design rules, the project wins, and when they conflict with domain conventions (3.1), the conventions win. Use this list as a final pass after the squint test.
+
+**Copy**
+- Delete every line of text the user can act without; don't over-explain, especially with sublabels. Put helpful-but-secondary explanations in tooltips, not on the page.
+- Use the words customers use, one term per concept on every surface; never leak codebase names or technical jargon into the UI.
+- Show each fact once per page. An HTML input needs exactly one label; add a sublabel only to display an error.
+- Write plain, literal copy: no slogans, cute headings, or "X, not Y" phrasing. No eyebrow labels, zero-padded numbering ("01"), or all-caps text unless the domain itself uses them (3.1).
+- Do not glue words together with separator characters (`a · b | c`). Keep middle dots to at most 2–3 short metadata facts; for anything longer, use layout instead.
+
+**Less UI**
+- Be as minimal as is reasonable: a page must not feel busy. Delete low-value data (counts, timestamps, KPI tiles, share bars) unless the user can act on it.
+- Use the fewest borders possible, never nest them, and never use a colored left border as an accent.
+- Use a badge only for an exception the user must notice, never for the default case or plain metadata. Use color only for meaning.
+- No glows, decorative gradients, pulsing dots, or decorative icons. Never use sparkle icons (`IconSparkles`); pick an icon that matches the meaning.
+- Hide a section that doesn't apply; show an empty state with a CTA only when the user can add the missing data.
+
+**Layout**
+- Apply proximity everywhere: related items sit close; larger gaps separate groups.
+- Put each control next to the thing it changes, give sibling controls the same size, and align items exactly.
+- Keep the main content above the fold at the tightest viewport, and check narrow widths. Give each view one dominant element.
+- Use the project's shared page container if it has one; inside it, use the available width before wrapping or truncating, and don't add extra max widths to text.
+- No layout shift: reserve space for loading, hover, and selected states, and never change font weight on selection.
+
+**Behavior**
+- Make the full row clickable, with a cue visible before hover.
+- Show a summary first; cap long lists behind "Show more".
+- Use one skeleton that matches the final layout. Never chain skeletons or flash an empty state while loading.
+- Never nest modals; find or propose a different mechanism.
+- Keep tabs and filters in the URL so views are shareable and survive a refresh.
+
+**Consistency**
+- Reuse the existing component and apply each change to all sibling pages. Keep pages simple but not bland, with one strong visual anchor.
+- Use monospace only for literal machine text (code, commands, IDs); menus and dropdown options use the body font.
+- Draw charts with straight lines and square marks; always show isolated points.
+- Show a real logo instead of words for brands, dependencies, and integrations when one exists; chrome icons still follow 3.2.4.
+
+**Process**
+- For a large redesign, sketch ~3 structurally different options in a design tool (Paper, Figma, Subframe) when one is available, then wait for a choice before coding.
+- Study Mobbin or an equivalent for inspiration, critique your own screen, delete more, and only then show it. When removing UI, clean up the obsolete plumbing and zombie code.
+
 ---
 
 ## Phase 4: Day-1 Extensibility & Clean Layering
@@ -189,7 +231,7 @@ Never treat UI work as finished from code inspection alone. Before concluding:
    - `0` vertical overflow and `0` top/bottom clipping inside the primary execution canvas at `1224×572`
    - `minFontPx >= 13` across all visible text
    - Zero horizontal overflow (`scrollWidth <= clientWidth`) at `390×844`
-3. Inspect rendered screenshots using the **3-Second Human Squint Test** in `./references/anti-ai-checklist.md` and resolve every remaining AI-slop smell before shipping.
+3. Inspect rendered screenshots using the **3-Second Human Squint Test** in `./references/anti-ai-checklist.md`, then walk the 3.3 interface-economy list and delete one more round. Resolve every remaining AI-slop smell before shipping.
 
 4. Also verify what the five gates cannot see:
    - **Zoom & large type**: repeat the `1224×572` pass with the in-app *Large* text setting and with browser zoom at `150%`. Expect scrolling to appear (see Phase 2 Safety Valve); fail only if anything is clipped or unreachable.

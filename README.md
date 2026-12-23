@@ -20,7 +20,7 @@ This skill gives every AI agent **one unified architectural mental model** befor
 
 > **Provenance**: distilled from a real refactor — a 13,889-question offline exam-prep system rebuilt to v4.1 (Dec 2026) under this architecture and verified in a real browser at `1224×572` with zero console errors.
 
-> **Scope (v1.4.0)**: for interactive tools people work in (workbenches, dashboards, editors, wizards, study/exam apps), not for landing pages, articles, or docs. All pixel values are defaults from the origin project; replace them with your own measured values.
+> **Scope (v1.5.0)**: for interactive tools people work in (workbenches, dashboards, editors, wizards, study/exam apps), not for landing pages, articles, or docs. All pixel values are defaults from the origin project; replace them with your own measured values.
 
 ---
 
@@ -31,7 +31,7 @@ This skill gives every AI agent **one unified architectural mental model** befor
 3. **Stage 1 Architecture-First Gate (Understand, Trade Off, Then Structure)**: Refuse to "code as you go." Before applying colors or writing components, state the project's interaction essence, pick the protagonist by frequency × importance, deliver a "what we give up, and for what" trade-off table, then the flow-by-flow space allocation, scroll ownership, and unstyled ASCII wireframe. The AI commits to one recommendation the user can veto; when adding features later, return to Stage 1 instead of patching.
 4. **Flow-Derived Dual-State Architecture (Phase 1)**: Map project flows into clean states—typically **Browse / Decision Mode** (slim persistent rail + `100dvh` 0px-shift shell) vs. **Focus / Execution Mode** (auto-hide rail + merged `44px` header with `2px` edge progress + anchored `52px` footer + solo-to-progressive-split canvas).
 5. **Viewport Budget & Scrollbar Sovereignty (Phase 2)**: Compute layout budgets for `1224×572` first, pass `min-height: 0` consistently, keep primary task prompts unclipped with zero internal scrollbars, and dynamically paginate dense lists so bottom rows are never sliced.
-6. **Human-First Restraint ("Anti-AI-Slop", Phase 3)**: Single domain-authentic palette by default, max 1 solid primary CTA per screen, connected segmented controls, zero decorative pills/emojis, 1px hairline grids, uniform linear SVG icons, `>= 13px` type floor + `tabular-nums`, two-tier contrast floors (body `>= 4.5:1`, large text & purely secondary metadata `>= 3:1`), and direct microcopy.
+6. **Human-First Restraint ("Anti-AI-Slop", Phase 3)**: Single domain-authentic palette by default, max 1 solid primary CTA per screen, connected segmented controls, zero decorative pills/emojis, 1px hairline grids, uniform linear SVG icons, `>= 13px` type floor + `tabular-nums`, two-tier contrast floors (body `>= 4.5:1`, large text & purely secondary metadata `>= 3:1`), direct microcopy, and a merged interface-economy pass (copy, less UI, layout, behavior, consistency) adapted from [`deslop-ui`](https://github.com/gwevans/skills).
 7. **Day-1 Extensibility & Verification Gate (Phase 4–6)**: Config-driven `main`/`foot` navigation registries, adaptive `auto-fill` grids with icon fallbacks, single-layer clean code, native `<dialog closedby="any">` & scoped `startViewTransition()`, and mandatory browser verification at `1224×572`, `1440×900`, and `390×844`.
 
 ---
